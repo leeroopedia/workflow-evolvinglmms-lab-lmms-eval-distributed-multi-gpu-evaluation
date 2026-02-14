@@ -1,0 +1,8 @@
+torch>=2.1.0
+accelerate>=0.29.1
+transformers>=4.39.2
+datasets>=2.19.0
+numpy>=1.26.4
+loguru
+tqdm
+pyyaml

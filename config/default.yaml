@@ -1,0 +1,37 @@
+# Distributed Multi-GPU Evaluation Configuration
+# ================================================
+# Default configuration for running distributed evaluations
+# with lmms-eval across multiple GPUs.
+
+# Model settings
+model:
+  name: "qwen2_5_vl"
+  args:
+    pretrained: "Qwen/Qwen2.5-VL-3B-Instruct"
+    max_pixels: 12845056
+    attn_implementation: "sdpa"
+
+# Evaluation settings
+evaluation:
+  tasks:
+    - "mme"
+  batch_size: 1
+  limit: null          # null = evaluate all samples; integer = per-rank limit
+  offset: 0
+  num_fewshot: 0
+  log_samples: true
+  predict_only: false
+
+# Distributed settings
+distributed:
+  backend: "accelerate"   # "accelerate" or "torchrun"
+  num_gpus: 2             # Number of GPUs to use
+  timeout_seconds: 60000  # Process group timeout (generous for large evals)
+  main_process_port: 12346
+
+# Output settings
+output:
+  dir: "./output"
+  push_to_hub: false
+  hub_org: null
+  wandb: false
